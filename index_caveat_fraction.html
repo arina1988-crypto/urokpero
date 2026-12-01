@@ -1,97 +1,154 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>УрокПеро</title>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>УрокПеро — Сложение дробей</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f3f0;color:#292530;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:white;padding:22px max(20px,calc((100vw - 1050px)/2))}h1{margin:0}header p{margin:5px 0;color:#777}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3f0;color:#292530;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;padding:22px max(20px,calc((100vw - 1050px)/2))}
+h1{margin:0}header p{margin:5px 0;color:#777}
 main{max-width:1050px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:290px 1fr;gap:18px}
 .panel,.stage{background:white;border:1px solid #e8e1eb;border-radius:16px;padding:18px;box-shadow:0 8px 25px #4433550b}
-label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #d9d2df;border-radius:9px;font:inherit}
-button{border:0;border-radius:10px;padding:11px 13px;background:#eee7f5;font-weight:650;cursor:pointer}button.primary{background:#7956a6;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.hint,.note{font-size:13px;color:#777;line-height:1.45}
+label{display:block;font-weight:650;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d9d2df;border-radius:9px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 13px;background:#eee7f5;font-weight:650;cursor:pointer}
+button.primary{background:#7956a6;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.hint,.note{font-size:13px;color:#777;line-height:1.45}
 .paper{aspect-ratio:16/9;background:#fffefa;border:1px solid #eee7df;border-radius:11px;overflow:hidden;padding:5%}
-#drawing{width:100%;height:100%}.ink{font-family:"Caveat","Comic Sans MS",cursive;font-weight:600;fill:transparent;stroke:#292530;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
-.ink.draw{animation:trace var(--duration,1.4s) ease-in-out forwards}.ink.finish{fill:#292530;transition:fill .3s ease}
+#drawing{width:100%;height:100%}
+.ink{font-family:"Caveat","Comic Sans MS",cursive;font-weight:600;fill:transparent;stroke:#292530;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
+.ink.draw{animation:trace var(--duration,1.4s) ease-in-out forwards}
+.ink.finish{fill:#292530;transition:fill .3s ease}
 .heading{font-size:46px}.bodytext{font-size:34px}.math{font-size:48px}
-@keyframes trace{to{stroke-dashoffset:0}}.progress{height:7px;background:#eee8f2;border-radius:8px;overflow:hidden;margin-top:14px}.progress div{height:100%;width:0;background:#a77bd0}
-.note{text-align:center;margin-top:12px}@media(max-width:720px){main{grid-template-columns:1fr}}
+@keyframes trace{to{stroke-dashoffset:0}}
+.progress{height:7px;background:#eee8f2;border-radius:8px;overflow:hidden;margin-top:14px}
+.progress div{height:100%;width:0;background:#a77bd0;transition:width .15s}
+.note{text-align:center;margin-top:12px}
+@media(max-width:720px){main{grid-template-columns:1fr}}
 </style>
+</head>
+<body>
 <header><h1>✏️ УрокПеро</h1><p>Анимация математической записи с эффектом прорисовки</p></header>
-<main><section class="panel"><h2 style="margin:0">Настройки урока</h2>
+<main>
+<section class="panel">
+<h2 style="margin:0">Настройки урока</h2>
 <label>Заголовок</label><input id="title" value="Сложение дробей">
-<label>Первая дробь — числитель / знаменатель</label><div style="display:flex;gap:7px"><input id="an" type="number" value="1"><input id="ad" type="number" value="5"></div>
-<label>Вторая дробь — числитель / знаменатель</label><div style="display:flex;gap:7px"><input id="bn" type="number" value="2"><input id="bd" type="number" value="5"></div>
-<label>Текст для записи</label><textarea id="lessonText" rows="4" style="resize:vertical">Чтобы сложить дроби с одинаковыми знаменателями, сложи числители.</textarea>
-<label>Что показываем</label><select id="mode"><option value="all">Всё: заголовок, текст и формулу</option><option value="text">Только текст</option><option value="formula">Только формулу</option></select>
-<label>Скорость</label><select id="speed"><option value="2200">Медленно</option><option value="1400" selected>Обычно</option><option value="850">Быстро</option></select>
-<label>Цвет ответа</label><select id="color"><option value="#e7d5ff">Сиреневый</option><option value="#f9d1e9">Розовый</option><option value="#dff2b9">Зелёный</option></select>
-<div class="actions"><button class="primary" id="play">▶ Показать анимацию</button><button id="reset">↺ Сначала</button></div>
-<p class="hint">Пробный эффект прорисовки контуров букв и символов с последующим заполнением. Это имитация письма от руки, не точная траектория пера.</p>
-</section><section class="stage"><div class="paper"><svg id="drawing" viewBox="0 0 900 500"></svg></div><div class="progress"><div id="bar"></div></div><div class="note">Белый лист • пастельные акценты • прорисовка контуров</div></section></main>
+<label>Первая дробь — числитель / знаменатель</label>
+<div style="display:flex;gap:7px"><input id="an" type="number" value="1"><input id="ad" type="number" value="5"></div>
+<label>Вторая дробь — числитель / знаменатель</label>
+<div style="display:flex;gap:7px"><input id="bn" type="number" value="2"><input id="bd" type="number" value="5"></div>
+<label>Текст для записи</label>
+<textarea id="lessonText" rows="4" style="resize:vertical">Чтобы сложить дроби с одинаковыми знаменателями, сложи числители.</textarea>
+<label>Что показываем</label>
+<select id="mode">
+<option value="all">Всё: заголовок, текст и формулу</option>
+<option value="text">Только текст</option>
+<option value="formula">Только формулу</option>
+</select>
+<label>Скорость</label>
+<select id="speed"><option value="2200">Медленно</option><option value="1400" selected>Обычно</option><option value="850">Быстро</option></select>
+<label>Цвет ответа</label>
+<select id="color"><option value="#e7d5ff">Сиреневый</option><option value="#f9d1e9">Розовый</option><option value="#dff2b9">Зелёный</option></select>
+<div class="actions"><button class="primary" id="play" type="button">▶ Показать анимацию</button><button id="reset" type="button">↺ Сначала</button></div>
+<p class="hint">Буквы и цифры постепенно прорисовываются на белом листе. Это имитация письма от руки, не точная траектория пера.</p>
+</section>
+<section class="stage">
+<div class="paper"><svg id="drawing" viewBox="0 0 900 500" role="img" aria-label="Анимированная запись"></svg></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="note">Белый лист • пастельные акценты • прорисовка контуров</div>
+</section>
+</main>
 <script>
-const $=id=>document.getElementById(id);let timers=[];
-function reset(){timers.forEach(clearTimeout);timers=[];$('drawing').replaceChildren();$('bar').style.width='0%'}
-function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)||1}
-function addText(text,y,cls,start,step,color){
- [...text].forEach((ch,i)=>{const x=450+(i-(text.length-1)/2)*27;
- const e=document.createElementNS('http://www.w3.org/2000/svg','text');
- e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor','middle');e.setAttribute('class','ink '+cls);e.setAttribute('style','--duration:'+step/1000+'s');e.textContent=ch;
- if(color)e.setAttribute('stroke',color);$('drawing').appendChild(e);
- timers.push(setTimeout(()=>{e.classList.add('draw');timers.push(setTimeout(()=>e.classList.add('finish'),step))},start+i*step));
- });
- return start+text.length*step;
+"use strict";
+const $ = id => document.getElementById(id);
+let timers = [];
+function reset(){
+  timers.forEach(clearTimeout);
+  timers = [];
+  $("drawing").replaceChildren();
+  $("bar").style.width = "0%";
+}
+function addInkText(text, x, y, cls, delay, duration, color){
+  const el = document.createElementNS("http://www.w3.org/2000/svg","text");
+  el.setAttribute("x",x); el.setAttribute("y",y);
+  el.setAttribute("text-anchor","middle");
+  el.setAttribute("class","ink "+cls);
+  el.style.setProperty("--duration",duration/1000+"s");
+  if(color){el.setAttribute("stroke",color);el.setAttribute("fill",color);}
+  el.textContent = text;
+  $("drawing").appendChild(el);
+  timers.push(setTimeout(()=>el.classList.add("draw"),delay));
+  timers.push(setTimeout(()=>el.classList.add("finish"),delay+duration));
+  return el;
+}
+function addTextLines(text, y, cls, start, speed, color){
+  const words = text.trim().split(/\s+/);
+  const lines=[]; let line="";
+  words.forEach(word=>{
+    const candidate=(line+" "+word).trim();
+    if(candidate.length>34 && line){lines.push(line);line=word;} else line=candidate;
+  });
+  if(line) lines.push(line);
+  let t=start;
+  lines.forEach((value,index)=>{
+    const chars=[...value];
+    chars.forEach((ch,i)=>{
+      const x=450+(i-(chars.length-1)/2)*25;
+      addInkText(ch,x,y+index*48,cls,t+i*speed,speed,color);
+    });
+    t+=chars.length*speed+250;
+  });
+  return t;
+}
+function addFraction(x, numerator, denominator, delay, speed, answerColor){
+  const svg=$("drawing"), ns="http://www.w3.org/2000/svg";
+  const top=addInkText(String(numerator),x,245,"math",delay,speed,answerColor);
+  const bottom=addInkText(String(denominator),x,315,"math",delay+speed*2,speed,answerColor);
+  const line=document.createElementNS(ns,"path");
+  line.setAttribute("d",`M ${x-32} 270 L ${x+32} 270`);
+  line.setAttribute("fill","none");line.setAttribute("stroke","#292530");
+  line.setAttribute("stroke-width","3");line.setAttribute("stroke-linecap","round");
+  line.style.strokeDasharray="100";line.style.strokeDashoffset="100";
+  line.style.transition=`stroke-dashoffset ${speed/1000}s ease`;
+  svg.appendChild(line);
+  timers.push(setTimeout(()=>line.style.strokeDashoffset="0",delay+speed));
 }
 function play(){
- reset();const mode=$('mode').value,speed=+$('speed').value;let t=0,all=[];
- if(mode!=='formula')all.push({s:$('title').value||'Математика',y:95,c:'heading'});
- if(mode==='all'||mode==='text'){
-  const words=($('lessonText').value||'').split(/\s+/);let line='';
-  words.forEach(w=>{if((line+' '+w).trim().length>34){all.push({s:line,y:190+all.length*42,c:'bodytext'});line=w}else line=(line+' '+w).trim()});
-  if(line)all.push({s:line,y:190+all.length*42,c:'bodytext'});
- }
- if(mode==='all'||mode==='formula'){
-  const a=+$('an').value||1,b=+$('ad').value||5,c=+$('bn').value||2,d=+$('bd').value||5,n=a*d+c*b,m=b*d,z=gcd(n,m);
-  drawFractionEquation(a,b,c,d,n/z,m/z,t,speed);
-  t += speed*7+500;
- }
- const total=all.reduce((n,x)=>n+x.s.length,0);let done=0;
- all.forEach((x)=>{const st=t;addText(x.s,x.y,x.c,st,speed,x.c==='heading'?$('color').value:null);[...x.s].forEach((ch,i)=>timers.push(setTimeout(()=>{$('bar').style.width=(++done/Math.max(total,1)*100)+'%'},st+i*speed)));t+=x.s.length*speed+300});
-}
-
-function drawFractionEquation(a,b,c,d,r,s,start,speed){
- const svg=$('drawing'),ns='http://www.w3.org/2000/svg';
- const parts=[{n:a,d:b},{op:'+'},{n:c,d:d},{op:'='},{n:r,d:s}];
- const total=76*3+54*2+24*4;let x=(900-total)/2,step=0;
- parts.forEach(p=>{
-  if(p.op){
-   const e=document.createElementNS(ns,'text');
-   e.setAttribute('x',x+27);e.setAttribute('y',278);e.setAttribute('text-anchor','middle');
-   e.setAttribute('class','ink math');e.textContent=p.op;svg.appendChild(e);
-   const delay=start+step*speed;
-   timers.push(setTimeout(()=>e.classList.add('draw'),delay));
-   timers.push(setTimeout(()=>e.classList.add('finish'),delay+speed));
-   x+=54;
-  }else{
-   const top=document.createElementNS(ns,'text'),bottom=document.createElementNS(ns,'text'),line=document.createElementNS(ns,'path');
-   [top,bottom].forEach(e=>{e.setAttribute('x',x+38);e.setAttribute('text-anchor','middle');e.setAttribute('class','ink math')});
-   top.setAttribute('y',245);bottom.setAttribute('y',310);top.textContent=p.n;bottom.textContent=p.d;
-   line.setAttribute('d',`M ${x+5} 266 L ${x+71} 266`);
-   line.setAttribute('stroke','#292530');line.setAttribute('stroke-width','3');line.setAttribute('stroke-linecap','round');
-   svg.append(top,line,bottom);
-   const delay=start+step*speed;
-   [top,line,bottom].forEach((e,j)=>{
-    if(e.tagName==='path'){e.style.strokeDasharray='100';e.style.strokeDashoffset='100';e.style.transition=`stroke-dashoffset ${speed/1000}s ease`}
-    timers.push(setTimeout(()=>{if(e.tagName==='path')e.style.strokeDashoffset='0';else e.classList.add('draw')},delay+j*speed*.25));
-    timers.push(setTimeout(()=>{if(e.tagName!=='path')e.classList.add('finish')},delay+speed+j*speed*.25));
-   });
-   x+=76;
+  reset();
+  const mode=$("mode").value, speed=Number($("speed").value);
+  let t=0;
+  if(mode!=="formula"){
+    t=addTextLines($("title").value||"Математика",95,"heading",t,speed,$("color").value);
+    if(mode==="all") t=addTextLines($("lessonText").value||"",175,"bodytext",t,speed,null);
   }
-  step++;x+=24;
- });
+  if(mode==="all"||mode==="formula"){
+    const a=Number($("an").value)||1, b=Number($("ad").value)||5;
+    const c=Number($("bn").value)||2, d=Number($("bd").value)||5;
+    const n=a*d+c*b, m=b*d;
+    const gcd=(x,y)=>y?gcd(y,x%y):Math.abs(x)||1;
+    const g=gcd(n,m);
+    const positions=[260,390,520];
+    addFraction(positions[0],a,b,t,speed,null);
+    addInkText("+",325,280,"math",t+speed*3,speed,null);
+    addFraction(positions[1],c,d,t+speed*4,speed,null);
+    addInkText("=",455,280,"math",t+speed*7,speed,null);
+    addFraction(positions[2],n/g,m/g,t+speed*8,speed,$("color").value);
+    t+=speed*13+300;
+  }
+  const total=Math.max(t,1);
+  const tick=()=>{const started=Date.now();const update=()=>{const pct=Math.min(100,(Date.now()-started)/total*100);$("bar").style.width=pct+"%";if(pct<100)timers.push(setTimeout(update,80));};update();};
+  tick();
 }
-}
-$('play').onclick=play;$('reset').onclick=reset;['title','lessonText','an','ad','bn','bd','mode','speed','color'].forEach(id=>$(id).addEventListener('change',reset));reset();
-</script></html>
+$("play").addEventListener("click",play);
+$("reset").addEventListener("click",reset);
+["title","lessonText","an","ad","bn","bd","mode","speed","color"].forEach(id=>$(id).addEventListener("change",reset));
+reset();
+</script>
+</body>
+</html>
