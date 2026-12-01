@@ -1,46 +1,60 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>УрокПеро</title>
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>УрокПеро</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f3f0;color:#292530;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:white;padding:22px max(20px,calc((100vw - 1050px)/2));border-bottom:1px solid #eee}h1{margin:0}header p{margin:5px 0;color:#777}main{max-width:1050px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:290px 1fr;gap:18px}.panel,.stage{background:white;border:1px solid #e8e1eb;border-radius:16px;padding:18px;box-shadow:0 8px 25px #4433550b}label{display:block;font-weight:650;margin:12px 0 5px}input,select{width:100%;padding:10px;border:1px solid #d9d2df;border-radius:9px;font:inherit}button{border:0;border-radius:10px;padding:11px 13px;background:#eee7f5;font-weight:650;cursor:pointer}button.primary{background:#7956a6;color:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.hint,.note{font-size:13px;color:#777;line-height:1.45}.paper{aspect-ratio:16/9;background:#fffefa;border:1px solid #eee7df;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:7%;text-align:center}.writtenText{max-width:90%;font:clamp(18px,2.4vw,30px) "Comic Sans MS",cursive;line-height:1.6;white-space:pre-wrap}.letter{display:inline-block;opacity:0;transform:translateY(2px);transition:opacity .16s ease,transform .16s ease}.letter.visible{opacity:1;transform:none}.space{display:inline-block;width:.28em}.caret{display:inline-block;width:2px;height:1.1em;background:#7956a6;vertical-align:middle;margin-left:2px;animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}.heading{font:bold clamp(22px,3vw,36px) "Comic Sans MS",cursive;margin-bottom:28px}.heading span{padding:0 12px;background:linear-gradient(transparent 35%,#e7d5ff 35%,#e7d5ff 88%,transparent 88%)}.equation{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font:clamp(30px,5vw,58px) "Comic Sans MS",cursive}.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1}.frac .bar{width:1.15em;border-top:2px solid;margin:5px 0}.token{opacity:0;transform:translateY(5px);transition:.2s}.token.show{opacity:1;transform:none}.answer{border-radius:16px;padding:7px 12px}.progress{height:7px;background:#eee8f2;border-radius:8px;overflow:hidden;margin-top:14px}.progress div{height:100%;width:0;background:#a77bd0}.note{text-align:center;margin-top:12px}@media(max-width:720px){main{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#f6f3f0;color:#292530;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;padding:22px max(20px,calc((100vw - 1050px)/2))}h1{margin:0}header p{margin:5px 0;color:#777}
+main{max-width:1050px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:290px 1fr;gap:18px}
+.panel,.stage{background:white;border:1px solid #e8e1eb;border-radius:16px;padding:18px;box-shadow:0 8px 25px #4433550b}
+label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #d9d2df;border-radius:9px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 13px;background:#eee7f5;font-weight:650;cursor:pointer}button.primary{background:#7956a6;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.hint,.note{font-size:13px;color:#777;line-height:1.45}
+.paper{aspect-ratio:16/9;background:#fffefa;border:1px solid #eee7df;border-radius:11px;overflow:hidden;padding:5%}
+#drawing{width:100%;height:100%}.ink{font-family:"Comic Sans MS","Trebuchet MS",cursive;font-weight:600;fill:transparent;stroke:#292530;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
+.ink.draw{animation:trace var(--duration,1.4s) ease-in-out forwards}.ink.finish{fill:#292530;transition:fill .3s ease}
+.heading{font-size:38px}.bodytext{font-size:27px}.math{font-size:48px}
+@keyframes trace{to{stroke-dashoffset:0}}.progress{height:7px;background:#eee8f2;border-radius:8px;overflow:hidden;margin-top:14px}.progress div{height:100%;width:0;background:#a77bd0}
+.note{text-align:center;margin-top:12px}@media(max-width:720px){main{grid-template-columns:1fr}}
 </style>
-<header><h1>✏️ УрокПеро</h1><p>Первый прототип — постепенное появление математической записи</p></header>
+<header><h1>✏️ УрокПеро</h1><p>Анимация математической записи с эффектом прорисовки</p></header>
 <main><section class="panel"><h2 style="margin:0">Настройки урока</h2>
 <label>Заголовок</label><input id="title" value="Сложение дробей">
 <label>Первая дробь — числитель / знаменатель</label><div style="display:flex;gap:7px"><input id="an" type="number" value="1"><input id="ad" type="number" value="5"></div>
 <label>Вторая дробь — числитель / знаменатель</label><div style="display:flex;gap:7px"><input id="bn" type="number" value="2"><input id="bd" type="number" value="5"></div>
-<label>Текст для записи</label><textarea id="lessonText" rows="3" style="width:100%;padding:10px;border:1px solid #d9d2df;border-radius:9px;font:inherit;resize:vertical">Чтобы сложить дроби с одинаковыми знаменателями, сложи числители.</textarea>
-<label>Что показываем</label><select id="mode"><option value="formula" selected>Формулу</option><option value="text">Текст по буквам</option></select>
-<label>Скорость</label><select id="speed"><option value="1200">Медленно</option><option value="700" selected>Обычно</option><option value="350">Быстро</option></select>
+<label>Текст для записи</label><textarea id="lessonText" rows="4" style="resize:vertical">Чтобы сложить дроби с одинаковыми знаменателями, сложи числители.</textarea>
+<label>Что показываем</label><select id="mode"><option value="all">Всё: заголовок, текст и формулу</option><option value="text">Только текст</option><option value="formula">Только формулу</option></select>
+<label>Скорость</label><select id="speed"><option value="2200">Медленно</option><option value="1400" selected>Обычно</option><option value="850">Быстро</option></select>
 <label>Цвет ответа</label><select id="color"><option value="#e7d5ff">Сиреневый</option><option value="#f9d1e9">Розовый</option><option value="#dff2b9">Зелёный</option></select>
-<div class="actions"><button class="primary" id="play">▶ Показать анимацию</button><button id="reset">↺ Сначала</button></div><p class="hint">В режиме текста символы появляются по одному плавно. Это проверка эффекта записи по буквам, не прорисовка каждого штриха ручкой.</p>
-</section><section class="stage"><div class="paper"><div class="heading"><span id="heading">Сложение дробей</span></div><div class="equation" id="eq"></div><div class="writtenText" id="writtenText" style="display:none"></div></div><div class="progress"><div id="bar"></div></div><div class="note">Белый лист • пастельные акценты • постепенное появление записи</div></section></main>
+<div class="actions"><button class="primary" id="play">▶ Показать анимацию</button><button id="reset">↺ Сначала</button></div>
+<p class="hint">Пробный эффект прорисовки контуров букв и символов с последующим заполнением. Это имитация письма от руки, не точная траектория пера.</p>
+</section><section class="stage"><div class="paper"><svg id="drawing" viewBox="0 0 900 500"></svg></div><div class="progress"><div id="bar"></div></div><div class="note">Белый лист • пастельные акценты • прорисовка контуров</div></section></main>
 <script>
-const $=x=>document.getElementById(x);let t;
-function f(n,d,ans=false){return '<span class="token '+(ans?'answer':'')+'"><span class="frac"><span>'+n+'</span><span class="bar"></span><span>'+d+'</span></span></span>'}
-function build(){ $('heading').textContent=$('title').value||'Математика'; $('writtenText').textContent=''; $('writtenText').style.display='none'; $('eq').style.display='flex';let a=+$('an').value||1,b=+$('ad').value||5,c=+$('bn').value||2,d=+$('bd').value||5;let n=a*d+c*b,m=b*d,g=(x,y)=>y?g(y,x%y):x;let z=g(n,m);$('eq').innerHTML=f(a,b)+'<span class="token">+</span>'+f(c,d)+'<span class="token">=</span>'+f(n/z,m/z,true);$('eq').querySelectorAll('.answer').forEach(x=>x.style.background=$('color').value);$('bar').style.width='0%'}
-function reset(){clearInterval(t);build()}
-function play(){
-  clearInterval(t);
-  if($('mode').value==='text'){
-    $('eq').style.display='none';
-    $('writtenText').style.display='block';
-    $('writtenText').textContent='';
-    const raw=$('lessonText').value||'';
-    $('writtenText').innerHTML=[...raw].map(ch => ch===' ' ? '<span class="space">&nbsp;</span>' : '<span class="letter">'+ch.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span>').join('');
-    const letters=[...$('writtenText').querySelectorAll('.letter, .space')];
-    let i=0;
-    $('bar').style.width='0%';
-    t=setInterval(()=>{
-      if(i<letters.length){
-        letters[i].classList.add('visible');
-        i++;
-        $('bar').style.width=(i/Math.max(1,letters.length)*100)+'%';
-      }else clearInterval(t);
-    },Math.max(95,+$('speed').value/5));
-  }else{
-    reset();
-    let e=[...$('eq').querySelectorAll('.token')],i=0;
-    t=setInterval(()=>{if(i<e.length){e[i++].classList.add('show');$('bar').style.width=(i/e.length*100)+'%'}else clearInterval(t)},+$('speed').value);
-  }
+const $=id=>document.getElementById(id);let timers=[];
+function reset(){timers.forEach(clearTimeout);timers=[];$('drawing').replaceChildren();$('bar').style.width='0%'}
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)||1}
+function addText(text,y,cls,start,step,color){
+ [...text].forEach((ch,i)=>{const x=450+(i-(text.length-1)/2)*27;
+ const e=document.createElementNS('http://www.w3.org/2000/svg','text');
+ e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor','middle');e.setAttribute('class','ink '+cls);e.setAttribute('style','--duration:'+step/1000+'s');e.textContent=ch;
+ if(color)e.setAttribute('stroke',color);$('drawing').appendChild(e);
+ timers.push(setTimeout(()=>{e.classList.add('draw');timers.push(setTimeout(()=>e.classList.add('finish'),step))},start+i*step));
+ });
+ return start+text.length*step;
 }
-$('play').onclick=play;$('reset').onclick=()=>{reset();$('writtenText').textContent='';$('writtenText').style.display='none';$('eq').style.display='flex'};$('mode').addEventListener('change',()=>{reset();$('writtenText').style.display='none';$('eq').style.display='flex'});['title','an','ad','bn','bd','color'].forEach(x=>$(x).addEventListener('change',reset));build();
+function play(){
+ reset();const mode=$('mode').value,speed=+$('speed').value;let t=0,all=[];
+ if(mode!=='formula')all.push({s:$('title').value||'Математика',y:95,c:'heading'});
+ if(mode==='all'||mode==='text'){
+  const words=($('lessonText').value||'').split(/\s+/);let line='';
+  words.forEach(w=>{if((line+' '+w).trim().length>34){all.push({s:line,y:190+all.length*42,c:'bodytext'});line=w}else line=(line+' '+w).trim()});
+  if(line)all.push({s:line,y:190+all.length*42,c:'bodytext'});
+ }
+ if(mode==='all'||mode==='formula'){
+  const a=+$('an').value||1,b=+$('ad').value||5,c=+$('bn').value||2,d=+$('bd').value||5,n=a*d+c*b,m=b*d,z=gcd(n,m);
+  all.push({s:`${a}/${b}  +  ${c}/${d}  =  ${n/z}/${m/z}`,y:440,c:'math'});
+ }
+ const total=all.reduce((n,x)=>n+x.s.length,0);let done=0;
+ all.forEach((x)=>{const st=t;addText(x.s,x.y,x.c,st,speed,x.c==='heading'?$('color').value:null);[...x.s].forEach((ch,i)=>timers.push(setTimeout(()=>{$('bar').style.width=(++done/total*100)+'%'},st+i*speed)));t+=x.s.length*speed+300});
+}
+$('play').onclick=play;$('reset').onclick=reset;['title','lessonText','an','ad','bn','bd','mode','speed','color'].forEach(id=>$(id).addEventListener('change',reset));reset();
 </script></html>
